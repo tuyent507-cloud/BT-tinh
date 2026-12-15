@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#173f70"><meta name="description" content="Máy tính thông minh với bàn phím khoa học, giọng nói và cửa sổ thu nhỏ.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>Máy tính thông minh</title>
+</head>
+<body>
+<div id="app" class="app-shell">
+ <header class="topbar" id="dragbar">
+  <div class="brand"><div class="brand-mark">Σ</div><div><strong>Máy tính thông minh</strong><small>Máy tính · Khoa học · Giọng nói</small></div></div>
+  <div class="top-actions"><button id="installBtn" class="install-btn">＋ Cài app</button><button id="settingsBtn" class="icon-btn" aria-label="Cài đặt">⚙</button><button id="miniBtn" class="icon-btn" aria-label="Thu nhỏ cửa sổ">▣</button></div>
+ </header>
+ <nav class="tabs"><button class="tab active" data-tab="calc">Máy tính</button><button class="tab" data-tab="history">Lịch sử</button><button id="voiceBtn" class="nav-mic" aria-label="Bật hoặc tắt giọng nói" title="Giọng nói">🎙</button></nav>
+ <main id="mainView" class="main-view">
+  <section id="calcView" class="view active">
+   <div class="mode-switch" aria-label="Chuyển chế độ máy tính"><button class="mode active" data-mode="basic">Thường</button><div class="mode-track"><span id="modeThumb"></span></div><button class="mode" data-mode="scientific">Khoa học</button></div>
+   <section class="display-card">
+    <div class="display-label">PHÉP TÍNH</div><div id="expression" class="expression" aria-live="polite">0</div>
+    <div class="display-divider"></div><div class="result-head"><span>KẾT QUẢ DỰ KIẾN</span><span id="calcState">Sẵn sàng</span></div>
+    <div id="result" class="result">0</div><div id="exactResult" class="exact-result"></div><div id="lastCalculation" class="last-calculation" hidden></div>
+    <div class="display-actions"><button id="copyBtn">Sao chép</button><button id="clearHistoryBtn" class="quiet">Xóa phép tính</button></div>
+   </section>
+   <div class="keypad" id="basicPad">
+    <button class="key danger" data-action="clear">AC</button><button class="key" data-action="back">⌫</button><button class="key" data-insert="%">%</button><button class="key operator" data-insert="÷">÷</button>
+    <button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key operator" data-insert="×">×</button>
+    <button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key operator" data-insert="−">−</button>
+    <button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key operator" data-insert="+">+</button>
+    <button class="key" data-insert="(">(</button><button class="key" data-insert="0">0</button><button class="key" data-insert=",">,</button><button class="key equals" data-action="equals">=</button>
+   </div>
+   <div class="keypad scientific-pad" id="scientificPad" hidden>
+    <button class="key function" data-insert="sin(">sin</button><button class="key function" data-insert="cos(">cos</button><button class="key function" data-insert="tan(">tan</button><button class="key function" data-action="angle">DEG</button><button class="key function" data-insert="log(">log</button><button class="key function" data-insert="ln(">ln</button>
+    <button class="key function" data-insert="asin(">sin⁻¹</button><button class="key function" data-insert="acos(">cos⁻¹</button><button class="key function" data-insert="atan(">tan⁻¹</button><button class="key function" data-insert="√(">√</button><button class="key function" data-insert="∛(">∛</button><button class="key function" data-insert="!">x!</button>
+    <button class="key function" data-insert="π">π</button><button class="key function" data-insert="e">e</button><button class="key function" data-insert="^2">x²</button><button class="key function" data-insert="^3">x³</button><button class="key function" data-insert="^">xʸ</button><button class="key function" data-insert="1/(">1/x</button>
+    <button class="key function" data-insert="(">(</button><button class="key function" data-insert=")">)</button><button class="key function" data-insert="%">%</button><button class="key" data-action="clear">AC</button><button class="key" data-action="back">⌫</button><button class="key operator" data-insert="÷">÷</button>
+    <button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key operator" data-insert="×">×</button><button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button>
+    <button class="key" data-insert="6">6</button><button class="key operator" data-insert="−">−</button><button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key operator" data-insert="+">+</button>
+    <button class="key" data-insert="0">0</button><button class="key" data-insert=",">,</button><button class="key equals" data-action="equals">=</button>
+   </div>
+   <div class="voice-status" id="voiceStatus" aria-live="polite"><span class="voice-dot"></span><span id="voiceStatusText" class="sr-only">Chạm micro để nhập bằng giọng nói</span></div>
+  </section>
+  <section id="historyView" class="view history-view" hidden><div class="history-head"><h2>Lịch sử phép tính</h2><button id="deleteAllHistory" class="text-btn">Xóa tất cả</button></div><div id="historyList" class="history-list"><p class="empty">Chưa có phép tính nào.</p></div></section>
+ </main>
+ <div id="settingsPanel" class="modal" hidden><div class="modal-card"><div class="modal-head"><h2>Cài đặt</h2><button class="close-btn" id="closeSettings">✕</button></div>
+  <label class="setting"><span>Tự động đọc kết quả khi chốt phép tính</span><input id="autoRead" type="checkbox"></label>
+  <label class="setting"><span>Hiển thị kết quả chưa làm tròn</span><input id="showExact" type="checkbox"></label>
+  <label class="setting"><span>Phân cách hàng nghìn</span><input id="grouping" type="checkbox"></label>
+  <label class="setting"><span>Góc lượng giác</span><select id="angleMode"><option value="DEG">Độ (DEG)</option><option value="RAD">Radian (RAD)</option></select></label>
+  <label class="setting"><span>Số chữ số thập phân</span><select id="digits"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="10">10</option><option value="15">Tối đa</option></select></label>
+  <label class="setting"><span>Quy tắc làm tròn</span><select id="rounding"><option value="normal">Thông thường</option><option value="up">Luôn làm tròn lên</option><option value="down">Luôn làm tròn xuống</option></select></label>
+  <label class="setting"><span>Giọng đọc</span><select id="voiceChoice"><option value="auto">Mặc định thiết bị</option><option value="female">Ưu tiên giọng nữ</option><option value="male">Ưu tiên giọng nam</option></select></label>
+  <button id="testVoice" class="wide-btn">Nghe thử giọng</button><button id="resetSettings" class="wide-btn secondary">Khôi phục mặc định</button>
+  <p class="settings-note">Cài đặt được lưu trên thiết bị. Giọng đọc và nhận dạng phụ thuộc các giọng/ngôn ngữ mà Android và trình duyệt cung cấp.</p>
+ </div></div>
+ <div id="toast" class="toast" role="status"></div>
+ <div id="resizeHandle" class="resize-handle" hidden></div>
+</div>
+<script src="app.js"></script>
+</body></html>
